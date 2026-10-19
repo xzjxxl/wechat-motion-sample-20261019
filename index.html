@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#F9F9F9">
+  <meta name="description" content="用于微信扫一扫的两种演示测试：播放动画视频，以及操作交互动画。仅含示例内容。">
+  <title>微信扫码演示测试</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <a class="home" href="./">扫码演示测试</a>
+    <span class="demo-label">示例内容 · 非实验结果</span>
+  </header>
+
+  <section id="overview">
+    <h1>让 PDF 里的过程<br>动起来。</h1>
+    <p class="lead">同一个手机入口，两种展示方式。请选择一种，检查微信中能否正常打开。</p>
+    <div class="route-list">
+      <a class="route" href="?mode=video"><span><strong>观看动画视频</strong><small>点一下播放，支持暂停与拖动进度。</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a>
+      <a class="route" href="?mode=interactive"><span><strong>操作交互动画</strong><small>改变振幅和频率，实时观察小球运动。</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a>
+    </div>
+    <p class="footnote">不需要微信登录授权。测试页不收集姓名、手机号或实验数据。</p>
+  </section>
+
+  <section id="video-page" hidden>
+    <h1>扫码看视频</h1>
+    <p class="lead">点“播放测试视频”，观察红色小球来回运动。视频没有声音。</p>
+    <div class="video-layout">
+      <video id="video" controls playsinline webkit-playsinline x5-playsinline preload="metadata" poster="poster.jpg" aria-label="六秒小球运动测试视频" src="motion-mobile.mp4"></video>
+      <div class="video-actions">
+        <button id="play-video" class="primary">播放测试视频</button>
+        <p id="video-status" role="status">正在准备视频…</p>
+        <div class="video-choice"><button id="mobile-quality" aria-pressed="true">手机播放版</button><button id="master-quality" aria-pressed="false">4K 原片</button></div>
+        <p class="small">两版均为 60 帧。默认使用较小的手机播放版；原片为原生竖屏 4K。</p>
+        <a class="text-link" id="direct-video" href="motion-mobile.mp4">单独打开视频文件</a>
+        <p class="small">若微信提示无法播放，可以用右上角菜单在系统浏览器中打开，再作对照。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="interactive-page" hidden>
+    <h1>扫码操作动画</h1>
+    <p class="lead">拖动振幅或频率，再点“开始演示”。小球和下方曲线会同步变化。</p>
+    <div class="interactive-layout">
+      <div class="scene-wrap"><canvas id="scene" width="720" height="520" aria-label="弹簧小球运动及位移随时间变化的示意图"></canvas></div>
+      <div class="console">
+        <div class="label-row"><label for="amplitude">振幅</label><output id="amplitude-value">0.80 m</output></div>
+        <input id="amplitude" type="range" min="0.2" max="1.2" step="0.05" value="0.8">
+        <div class="label-row"><label for="frequency">频率</label><output id="frequency-value">0.50 Hz</output></div>
+        <input id="frequency" type="range" min="0.2" max="1.2" step="0.05" value="0.5">
+        <div class="button-row"><button id="toggle" class="primary">开始演示</button><button id="reset">重置</button></div>
+        <dl class="readouts"><div><dt>时间</dt><dd id="time-value">0.00 s</dd></div><div><dt>位移</dt><dd id="position-value">0.80 m</dd></div><div><dt>速度</dt><dd id="velocity-value">0.00 m/s</dd></div></dl>
+        <p class="energy" id="energy-value">动能 + 势能 = 3.158 J</p>
+        <p class="small">测试模型：质量为 1 kg 的无阻尼简谐振子。改变频率相当于改变弹簧劲度，不表示真实装置的实验数据。</p>
+      </div>
+    </div>
+  </section>
+  <footer>微信扫码可用性小样 · 2026-10-19</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
